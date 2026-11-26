@@ -13,7 +13,7 @@ alternative_sizing_L3
 alternative_sizing_L4
 ```
 
-## Borehole-outlet transfer-function sizing
+## Borehole-outlet g-function sizing
 
 ```@docs
 outlet_sizing

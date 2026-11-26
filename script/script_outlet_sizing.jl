@@ -1,4 +1,4 @@
-# Borehole-outlet transfer-function sizing (Dion & Pasquier 2025) on the Ahmadfard & Bernier (2019)
+# Borehole-outlet g-function sizing (Dion & Pasquier 2025) on the Ahmadfard & Bernier (2019)
 # test cases (as adapted in Dion & Pasquier 2025, Table 1). Sizes each case with the L2, L3 and L4
 # levels and compares the lengths with the alternative ASHRAE equation.
 
@@ -53,7 +53,7 @@ RE_alt = relative_error(H_alt, H_ref_gfun)
 RE_out = relative_error(H_out, H_ref_outlet)
 
 println("\nRelative error vs Dion & Pasquier (2025), Table 2 [%]")
-println("Case  Level  alternative vs g-functions   outlet vs transfer functions")
+println("Case  Level  alternative vs g-functions   outlet vs g-functions")
 for (ci, c) in enumerate(cases), (li, lvl) in enumerate(levels)
     println("  $c    $lvl        $(round(RE_alt[ci, li]; digits = 1))" *
             "                          $(round(RE_out[ci, li]; digits = 1))")

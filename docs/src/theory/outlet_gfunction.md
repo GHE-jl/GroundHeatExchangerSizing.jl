@@ -1,9 +1,9 @@
-# Outlet transfer function
+# Outlet g-function
 
-Dion & Pasquier (2025) replace the borehole-**wall** g-function with a dimensionless transfer
-function ``\bar{g}`` defined at the borehole **outlet**. The outlet is the entering water
+Dion & Pasquier (2025) replace the borehole-**wall** g-function with a dimensionless
+g-function ``\bar{g}`` defined at the borehole **outlet**. The outlet is the entering water
 temperature on the source (ground) side. The outlet temperature is the temporal superposition of the
-ground loads with this transfer function (Eq. 7 of Dion & Pasquier 2025):
+ground loads with this g-function (Eq. 7 of Dion & Pasquier 2025):
 
 ```math
 T_\text{out}(t) = T_g + \sum_i \frac{Q_i - Q_{i-1}}{V\,C_f}\cdot\bar{g}(t - t_{i-1}, H)
@@ -13,13 +13,13 @@ Here ``V`` is the volumetric flow rate and ``C_f`` the fluid volumetric heat cap
 the g-function form, there is **no explicit borehole resistance term**. The effect of ``R_b^\ast``
 is carried inside ``\bar{g}``.
 
-## Building the transfer function
+## Building the g-function
 
-``\bar{g}`` is the `outlet_transfer_function` of GroundHeatExchanger.jl. The short-term half is
+``\bar{g}`` is the `outlet_gfunction` of GroundHeatExchanger.jl. The short-term half is
 `DeepANN` (Pasquier & Marcotte 2020), the default artificial neural network of
-`outlet_transfer_function` — the original network of Pasquier et al. (2018) remains available as
+`outlet_gfunction` — the original network of Pasquier et al. (2018) remains available as
 the explicit `PublishedANN` choice. The long-term half is the FLS g-function response ``g``
-[°C·m/W] converted to a dimensionless outlet transfer function through the effective borehole
+[°C·m/W] converted to a dimensionless outlet g-function through the effective borehole
 resistance:
 
 ```math
@@ -44,7 +44,7 @@ with
 **L3 and L4.** Superimpose the monthly-expanded or hourly load with ``\bar g`` by FFT `convolution`.
 The full L4 profile is solved in the spectral domain without load aggregation.
 
-The transfer function is per borehole (field-average) and ``V`` is per borehole, so the
+The g-function is per borehole (field-average) and ``V`` is per borehole, so the
 borehole-count factor cancels. Total ground loads ``Q`` are used with ``Q/(N_b V C_f)``.
 
 For each operating limit, the length is the one for which the extremum of the fluid temperature
@@ -56,6 +56,6 @@ Pasquier 2025) or the mean fluid temperature (`:mean`).
 ## Validity range
 
 `DeepANN` is trained for ``H \in [50, 250]`` m and for a certain interval of geometric and
-thermal parameters (see `outlet_transfer_function`). The length search is bounded to the same
+thermal parameters (see `outlet_gfunction`). The length search is bounded to the same
 ``[50, 250]`` m range. Inputs outside the training ranges are clamped by the backend, which prints
 a warning.

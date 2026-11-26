@@ -6,7 +6,7 @@ using GroundHeatExchanger
 include("thermal_load_analysis.jl")     # hourly ↔ monthly ↔ three-pulse ground-load resampling
 include("utils.jl")                     # deviation metrics, Q_COP, Tlim location offset
 include("alternative_sizing.jl")        # alternative ASHRAE sizing equation (fixed-point iteration)
-include("outlet_sizing.jl")             # borehole-outlet transfer-function sizing (optimisation)
+include("outlet_sizing.jl")             # borehole-outlet g-function sizing (optimisation)
 
 # Thermal-load analysis and resampling
 export QLoads,
@@ -23,7 +23,7 @@ export alternative_sizing,
     alternative_sizing_L3,
     alternative_sizing_L4
 
-# Borehole-outlet transfer-function sizing (Dion & Pasquier 2025)
+# Borehole-outlet g-function sizing (Dion & Pasquier 2025)
 export outlet_sizing,
     outlet_sizing_L2,
     outlet_sizing_L3,

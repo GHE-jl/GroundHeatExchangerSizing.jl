@@ -26,7 +26,7 @@ makedocs(;
         "Sizing theory" => [
             "Overview" => "theory/overview.md",
             "Alternative ASHRAE equation" => "theory/alternative_equation.md",
-            "Outlet transfer function" => "theory/outlet_transfer_function.md",
+            "Outlet g-function" => "theory/outlet_gfunction.md",
             "Optimisation" => "theory/optimization.md",
         ],
         "API reference" => "api.md",

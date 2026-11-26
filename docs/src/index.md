@@ -10,13 +10,14 @@ three-pulse, L3 monthly, L4 hourly):
 1. **Alternative ASHRAE sizing equation.** This is the g-function form of Ahmadfard & Bernier (2018,
    2019). It removes the temperature-penalty term by evaluating the finite-line-source g-function for
    the actual borefield.
-2. **Borehole-outlet transfer-function sizing.** This is the method of Dion & Pasquier (2025). It
-   replaces the borehole-wall g-function with a dimensionless transfer function defined at the
+2. **Borehole-outlet g-function sizing.** This is the method of Dion & Pasquier (2025). It
+   replaces the borehole-wall g-function with a dimensionless g-function defined at the
    borehole outlet.
 
 The package is a sizing layer of the GHE-jl ecosystem. Its backend is
-[GroundHeatExchanger.jl](https://github.com/GHE-jl/GroundHeatExchanger.jl), which re-exports
-[GroundResponse.jl](https://github.com/GHE-jl/GroundResponse.jl) and
+[GroundHeatExchanger.jl](https://github.com/GHE-jl/GroundHeatExchanger.jl), which provides the
+spatial superposition and re-exports the ground models of
+[GroundResponse.jl](https://github.com/GHE-jl/GroundResponse.jl) and the resistances of
 [BoreholeResistance.jl](https://github.com/GHE-jl/BoreholeResistance.jl). The alternative ASHRAE
 equation solves for the length by a fixed-point iteration. The borehole-outlet method solves for the
 length with a bounded one-dimensional optimisation using

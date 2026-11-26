@@ -16,14 +16,14 @@ The residual is a smooth, one-dimensional, unimodal function of ``H``, so the pr
 Optim.jl's `Brent` method. Brent is a derivative-free bounded solver. It brackets the minimum inside
 the search window and shrinks the bracket by parabolic interpolation, with a golden-section
 fallback, until the length stops moving by more than the tolerance (here 1 mm). It needs no initial
-guess and no gradient, which suits this problem because the g-functions, the outlet transfer
-function and its neural-network short-term half are not dual-number differentiable. A one-dimensional
+guess and no gradient, which suits this problem because the g-functions, the outlet
+g-function and its neural-network short-term half are not dual-number differentiable. A one-dimensional
 bracketing method also converges in a few tens of evaluations, so it avoids the very large
 evaluation counts a bound-constrained gradient method spends when the minimum lies on a bound.
 
 The search is bounded to ``[50, 250]`` m. This is the training range of `DeepANN` in the borehole
-length (Pasquier & Marcotte 2020) — the default short-term ANN `outlet_transfer_function` evaluates.
-Outside this range the ANN clamps ``H``, so the short-term transfer function and the residual become
+length (Pasquier & Marcotte 2020) — the default short-term ANN `outlet_gfunction` evaluates.
+Outside this range the ANN clamps ``H``, so the short-term g-function and the residual become
 flat in ``H`` and the optimiser cannot make progress. Keeping the search inside the ANN range keeps
 the residual smooth and avoids that stall. The bounds are fixed by design and are not keyword
 arguments.

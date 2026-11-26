@@ -2,9 +2,8 @@
 
 ## Installation
 
-`GroundHeatExchangerSizing.jl` is registered in the General registry, along with its dependencies
-`GroundHeatExchanger.jl`, `GroundResponse.jl` and `BoreholeResistance.jl`, so they all resolve
-automatically:
+`GroundHeatExchangerSizing.jl` is registered in the General registry, along with its dependency
+`GroundHeatExchanger.jl` and the packages it re-exports, so they all resolve automatically:
 
 ```julia
 using Pkg
@@ -34,7 +33,7 @@ T0, Tlim       = 10.0, [0.0, 35.0]
 # Alternative ASHRAE sizing (g-function); Tlim at the ground inlet (heat-pump LFT) by default
 H = alternative_sizing(Q, xy, rb, D, ks, Cs, s, ro, ri, kg, kp, kf, cf, ρf, μf, V, T0, Tlim; level = :L4)
 
-# Borehole-outlet transfer-function sizing (needs the grout/pipe heat capacities Cg, Cp)
+# Borehole-outlet g-function sizing (needs the grout/pipe heat capacities Cg, Cp)
 H = outlet_sizing(Q, xy, rb, D, ks, Cs, s, ro, ri, kg, Cg, kp, Cp, kf, cf, ρf, μf, V, T0, Tlim; level = :L4)
 ```
 

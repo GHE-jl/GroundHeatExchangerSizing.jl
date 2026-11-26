@@ -89,7 +89,7 @@ end
             CASE.μf, CASE.V, CASE.T0, CASE.Tlim; level = :L5)
     end
 
-    @testset "Borehole-outlet transfer-function sizing" begin
+    @testset "Borehole-outlet g-function sizing" begin
         # Quantitative comparison against Dion & Pasquier 2025, Table 2 is done on the paper's own
         # four cases in script/script_outlet_sizing.jl; this synthetic load only checks the result
         # is well-formed.

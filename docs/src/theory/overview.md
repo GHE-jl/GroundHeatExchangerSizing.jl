@@ -16,8 +16,8 @@ package provides two choices of that response, both backed by
 
 1. the **finite-line-source g-function** at the borehole wall. See the
    [Alternative ASHRAE equation](@ref).
-2. the dimensionless **borehole-outlet transfer function**. See the
-   [Outlet transfer function](@ref) method.
+2. the dimensionless **borehole-outlet g-function**. See the
+   [Outlet g-function](@ref) method.
 
 In both cases the borehole length satisfies a temperature-limit condition. The alternative equation
 finds it by a fixed-point iteration. The outlet method finds it by a bounded
