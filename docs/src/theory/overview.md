@@ -32,4 +32,4 @@ loads). The governing design is the longer of the two lengths.
 
 The package sizes on **ground** loads. Converting building loads to ground loads through the
 heat-pump coefficient of performance is the responsibility of `GroundSourceHeatPumpDesign.jl`.
-However a helper function ``Q_COP()`` is present in this package for conversion.
+However a helper function `Q_COP()` is present in this package for conversion.

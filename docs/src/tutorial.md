@@ -67,3 +67,16 @@ for borehole-to-borehole thermal interaction by spatial superposition. The groun
 using GroundHeatExchanger: borefield
 xy = borefield(:rectangle, 5, 5, 6.0, 6.0)   # 5 × 5 field, 6 m spacing
 ```
+
+## Scripts
+
+The `script/` folder (own environment, `julia --project=script script/<name>.jl`) has runnable,
+plotted examples:
+
+| Script | What it shows |
+|---|---|
+| `script_alternative_sizing.jl` | Alternative ASHRAE L2/L3/L4 lengths on the four Ahmadfard & Bernier cases |
+| `script_outlet_sizing.jl` | Outlet g-function sizing vs the alternative equation, per level |
+| `script_sizing_Tlim_location.jl` | Alternative sizing with `Tlim` at the ground inlet, mean and outlet |
+| `script_thermal_load_analysis.jl` | The hourly, monthly and three-pulse load conversions |
+| `Ahmadfard_cases.jl` | The four reference cases (loads and parameters) of Ahmadfard & Bernier (2019) |

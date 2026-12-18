@@ -1,5 +1,7 @@
 # GroundHeatExchangerSizing.jl
 
+These docs follow the latest release on main.
+
 Sizing of vertical **ground heat exchangers (GHE)**. The goal is to find the borehole length that
 keeps the heat-pump fluid temperature within its operating limits while covering the ground thermal
 loads.
@@ -24,7 +26,7 @@ length with a bounded one-dimensional optimisation using
 [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl)'s `Brent` method.
 
 The package sizes on **ground** thermal loads. Converting building loads to ground loads through the
-heat-pump COP belongs to `GroundSourceHeatPumpDesign.jl`. However a helper function ``Q_COP()`` is
+heat-pump COP belongs to `GroundSourceHeatPumpDesign.jl`. However a helper function `Q_COP()` is
 present in this package for conversion.
 
 See the [Tutorial](@ref) to get started, the theory section for the governing equations, and the

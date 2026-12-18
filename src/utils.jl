@@ -64,15 +64,16 @@ end
 
 Warn when the flow rate per borehole `V` [m³/s] is below 15 L/min. At low flow rates, the flow in
 the pipes can be laminar, which increases the effective borehole resistance, and the flow rate is
-outside the training range of `DeepANN` (15-35 L/min), where it is clamped.
+outside the training range of `DeepANN` (15-35 L/min), where it is clamped. It also warns above
+35 L/min. Each warning is given once per session.
 """
 function _check_flow_rate(V)
     V_L_min = V * 60_000
     V_L_min < 15 && @warn "Flow rate per borehole V = $(round(V_L_min; digits = 2)) L/min is " *
         "below 15 L/min: the flow can be laminar, and V is outside the DeepANN training range " *
-        "(15-35 L/min)."
+        "(15-35 L/min)." maxlog = 1
     V_L_min > 35 && @warn "Flow rate per borehole V = $(round(V_L_min; digits = 2)) L/min is " *
-        "above 35 L/min: it is outside the DeepANN training range (15-35 L/min)."
+        "above 35 L/min: it is outside the DeepANN training range (15-35 L/min)." maxlog = 1
     return nothing
 end
 
@@ -88,7 +89,7 @@ GHE-jl sign convention is used:
 
 For heating, `Qg = -Qb·(1 - 1/COP_heating)`; for cooling, `Qg = -Qb·(1 + 1/COP_cooling)`.
 
-This mirrors the `Q_COP` of `GroundSourceHeatPumpDesign.jl`; it is provided here as a convenience
+This mirrors the `ground_load` of `GroundSourceHeatPumpDesign.jl`; it is provided here as a convenience
 access point. For load- or temperature-dependent COPs and capacity limiting, use that package.
 
 # Arguments
